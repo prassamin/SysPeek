@@ -59,6 +59,10 @@
             <label>Use Fixed Width</label>
             <default>false</default>
         </entry>
+        <entry name="verticalLayout" type="Bool">
+            <label>Vertical Layout</label>
+            <default>false</default>
+        </entry>
         <entry name="widgetWidth" type="Int">
             <label>Widget Width</label>
             <default>400</default>

@@ -33,6 +33,19 @@ Flickable {
             Layout.fillWidth: true
 
             Components.SettingRow {
+                label: "Vertical Layout"
+
+                Components.Toggle {
+                    checked: cfg.verticalLayout
+                    onToggled: cfg.verticalLayout = checked
+                }
+
+            }
+
+            Components.Divider {
+            }
+
+            Components.SettingRow {
                 label: "Fixed Width"
 
                 Components.Toggle {

@@ -242,11 +242,16 @@ PlasmoidItem {
         return resolveModuleColor(evaluateModuleColor(customData, rawValue, fallbackColor, rawByteValue));
     }
 
-    // action types: 0 = Launch App, 1 = Open URL, 2 = Run Command, 3 = Do Nothing
+    // action types: 0 = Launch App, 1 = Open URL, 2 = Run Command, 3 = Do Nothing, 4 = Open SysPeek Settings
     function performClickAction() {
         var action = Plasmoid.configuration.leftClickAction;
         if (action === 3)
             return ;
+
+        if (action === 4) {
+            configureAction.trigger();
+            return ;
+        }
 
         var value = action === 0 ? Plasmoid.configuration.leftClickAppValue : action === 1 ? Plasmoid.configuration.leftClickUrlValue : Plasmoid.configuration.leftClickCmdValue;
         if (!value)
@@ -1019,7 +1024,7 @@ PlasmoidItem {
 
     }
 
-    RowLayout {
+    GridLayout {
         id: rowLayout
 
         property var layoutModel: {
@@ -1035,7 +1040,10 @@ PlasmoidItem {
         }
 
         anchors.centerIn: parent
-        spacing: Plasmoid.configuration.itemSpacing
+        columns: Plasmoid.configuration.verticalLayout ? 1 : -1
+        rows: Plasmoid.configuration.verticalLayout ? -1 : 1
+        rowSpacing: Plasmoid.configuration.verticalLayout ? Plasmoid.configuration.itemSpacing : 0
+        columnSpacing: Plasmoid.configuration.verticalLayout ? 0 : Plasmoid.configuration.itemSpacing
 
         Repeater {
             model: rowLayout.layoutModel
@@ -1044,6 +1052,7 @@ PlasmoidItem {
                 columns: 1
                 rowSpacing: 2
                 columnSpacing: 0
+                Layout.alignment: Plasmoid.configuration.verticalLayout ? Qt.AlignLeft : Qt.AlignVCenter
 
                 Repeater {
                     model: modelData

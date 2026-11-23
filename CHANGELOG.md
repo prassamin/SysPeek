@@ -1,14 +1,22 @@
 # CHANGELOG
 
+## [v2.2.0] - 2026-12-18
+
+### Added
+- **Vertical Layout Mode**:
+  - Added a **Vertical Layout** toggle under Layout settings, allowing sensors to stack vertically one after another for vertical panels and topbars.
+- **Open SysPeek Settings on Left Click**:
+  - Added **Open SysPeek Settings** as a new Left Click action option under General settings, letting users open SysPeek's configuration window directly by clicking the widget.
+
 ## [v2.1.1] - 2026-10-27
 
 ### Performance
-- **GPU Power Management on Hybrid Laptops** ([#20](https://github.com/prassamin/SysPeek/pull/20)):
+- **GPU Power Management on Hybrid Laptops** ([#20](https://github.com/prassamin/SysPeek/pull/20) by [@Quik95](https://github.com/Quik95)):
   - Disabled candidate GPU probe sensors once hardware scanning resolves so `libksysguard` actively unsubscribes from `ksystemstats`. This allows dedicated NVIDIA GPUs on laptops to runtime-suspend to D3cold when idle, preventing unnecessary battery power drain.
   - Converted the Settings window to on-demand loading via `Loader` so sensor tree probes and preview subscriptions are not instantiated at startup.
 
 ### Fixed
-- **Condition Color Input in Module Editor** ([#21](https://github.com/prassamin/SysPeek/pull/21)):
+- **Condition Color Input in Module Editor** ([#21](https://github.com/prassamin/SysPeek/pull/21) by [@javanni](https://github.com/javanni)):
   - Restored the missing color text input in the condition editor row that caused a `ReferenceError` and prevented adding new dynamic condition rules.
 
 ## [v2.1.0] - 2026-09-15

@@ -9,7 +9,7 @@ Flickable {
     property var cfg
     property Item edgeSafeContainer: null
     // action type labels
-    readonly property var actionTypes: ["Launch Application", "Open URL", "Run Command", "Do Nothing"]
+    readonly property var actionTypes: ["Launch Application", "Open URL", "Run Command", "Do Nothing", "Open SysPeek Settings"]
 
     contentHeight: generalCol.implicitHeight + 40
     clip: true
@@ -50,7 +50,7 @@ Flickable {
             }
 
             Components.Divider {
-                visible: cfg.leftClickAction !== 3
+                visible: cfg.leftClickAction < 3
             }
             // ── Launch Application ──
 
